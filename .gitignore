@@ -1,0 +1,33 @@
+# Secrets
+.env
+*.env
+
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database files
+Database/*.db
+*.db
+
+# Output/generated files
+Outputs/*.csv
+Outputs/*.xlsx
+Outputs/*.json
+Outputs/*.db
+
+# Logs
+*.log
+
+# IDE/system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
