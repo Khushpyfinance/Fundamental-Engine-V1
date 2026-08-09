@@ -24,6 +24,18 @@ def record_portfolio_history(
 
     if os.path.exists(HISTORY_PATH):
         history = pd.read_csv(HISTORY_PATH)
+
+        if not history.empty:
+            previous_value = history.tail(1)["portfolio_value"].iloc[0]
+            drop_pct = (portfolio_value - previous_value) / previous_value
+
+            if drop_pct < -0.30:
+                print("ABNORMAL PORTFOLIO DROP DETECTED.")
+                print("Skipping portfolio history recording.")
+                print(f"Previous value: ${previous_value:,.2f}")
+                print(f"New value: ${portfolio_value:,.2f}")
+                return history
+
         history = pd.concat([history, pd.DataFrame([row])], ignore_index=True)
     else:
         history = pd.DataFrame([row])

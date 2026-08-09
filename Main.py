@@ -96,6 +96,7 @@ def main():
         )
 
         current_cash = float(account.cash)
+        broker_portfolio_value = float(account.portfolio_value)
 
         print("\nUsing Alpaca as portfolio source of truth.")
         print("\nSynced Engine Holdings From Alpaca:")
@@ -105,15 +106,16 @@ def main():
     else:
         current_holdings = load_current_holdings()
         current_cash = load_cash_balance(STARTING_CASH)
-
+        broker_portfolio_value = None
         print(f"Current cash balance: ${current_cash:,.2f}")
 
     print("\nValuing current portfolio...")
     valued_holdings, invested_value, portfolio_value = value_portfolio(
-        current_holdings=current_holdings,
-        raw_data=raw_data,
-        cash=current_cash
-    )
+    current_holdings=current_holdings,
+    raw_data=raw_data,
+    cash=current_cash,
+    broker_portfolio_value=broker_portfolio_value
+)
 
     valued_holdings.to_csv("Outputs/valued_holdings.csv", index=False)
     save_dataframe("valued_holdings", valued_holdings)
