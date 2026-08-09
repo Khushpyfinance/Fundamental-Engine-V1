@@ -7,24 +7,10 @@ from alpaca.trading.client import TradingClient
 from alpaca.trading.requests import MarketOrderRequest
 from alpaca.trading.enums import OrderSide, TimeInForce
 
+
 env_path = find_dotenv()
-
-print("Loaded .env from:", env_path)
-
 load_dotenv(env_path, override=True)
 
-api_key = os.getenv("ALPACA_API_KEY")
-secret_key = os.getenv("ALPACA_SECRET_KEY")
-
-print(
-    "API Key Loaded:",
-    api_key[:6] + "..." if api_key else "Missing"
-)
-
-print(
-    "Secret Exists:",
-    secret_key is not None
-)
 
 class AlpacaPaperExecutor:
     def __init__(self):
@@ -160,7 +146,10 @@ class AlpacaPaperExecutor:
                 })
 
         submitted_df = pd.DataFrame(submitted_orders)
-        submitted_df.to_csv("Outputs/alpaca_submitted_orders.csv", index=False)
+        submitted_df.to_csv(
+            "Outputs/alpaca_submitted_orders.csv",
+            index=False
+        )
 
         return submitted_df
 
@@ -186,4 +175,3 @@ class AlpacaPaperExecutor:
         print(df)
 
         return df
-
